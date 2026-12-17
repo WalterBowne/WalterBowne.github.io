@@ -1,533 +1,262 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Start your development with JohnDoe landing page.">
-    <meta name="author" content="Devcrud">
-    <title>Walter Bowne | Profile & Resume</title>
-    <!-- font icons -->
-    <link rel="stylesheet" href="assets/vendors/themify-icons/css/themify-icons.css">
-    <!-- Bootstrap + JohnDoe main styles -->
-	<link rel="stylesheet" href="assets/css/johndoe.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Walter Bowne is a writer and educator. Explore his books, fiction, essays, literary projects, and writing on education.">
+  <meta name="author" content="Walter Bowne">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Walter Bowne | Writer &amp; Educator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4f1e9;
+      --paper-deep: #eae5d9;
+      --ink: #242b29;
+      --muted: #66716b;
+      --green: #354c43;
+      --green-deep: #263a33;
+      --rust: #9a624c;
+      --line: #d8d2c5;
+      --white: #fbfaf6;
+      --serif: "Libre Baskerville", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --measure: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.75; }
+    a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    a:hover { color: var(--rust); }
+    .wrap { width: min(var(--measure), calc(100% - 48px)); margin-inline: auto; }
+    .topline { border-bottom: 1px solid var(--line); }
+    .topline-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { color: var(--ink); font-family: var(--serif); font-size: 17px; letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 22px; }
+    nav a { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .09em; text-decoration: none; text-transform: uppercase; }
+    nav a:hover { color: var(--rust); }
+    .hero { padding: 112px 0 106px; background: var(--green-deep); color: #f5f1e8; position: relative; overflow: hidden; }
+    .hero:after { content: ""; position: absolute; width: 440px; height: 440px; border: 1px solid rgba(244,241,233,.16); border-radius: 50%; right: max(-100px, calc((100vw - var(--measure))/2 - 30px)); top: -175px; box-shadow: 0 0 0 35px rgba(244,241,233,.025), 0 0 0 75px rgba(244,241,233,.02); }
+    .eyebrow { margin: 0 0 22px; color: #c6b39c; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h1 { max-width: 760px; margin-bottom: 22px; font-size: clamp(42px, 7vw, 76px); line-height: 1.13; letter-spacing: -.045em; }
+    .hero-copy { max-width: 610px; margin: 0; color: #d9ded8; font-family: var(--serif); font-size: clamp(17px, 2vw, 21px); line-height: 1.8; }
+    .hero-note { margin-top: 34px; color: #c6b39c; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+    .section { padding: 88px 0; border-bottom: 1px solid var(--line); }
+    .section-kicker { margin-bottom: 12px; color: var(--rust); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h2 { margin-bottom: 18px; font-size: clamp(30px, 4vw, 43px); line-height: 1.25; letter-spacing: -.03em; }
+    .intro { max-width: 700px; margin-bottom: 42px; color: var(--muted); font-family: var(--serif); font-size: 17px; line-height: 1.85; }
+    .book-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 26px; }
+    .book { display: grid; grid-template-columns: 145px 1fr; gap: 25px; padding: 25px; background: var(--white); border: 1px solid var(--line); }
+    .book-art { min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; padding: 17px 13px; background: var(--green); color: #f5f1e8; box-shadow: 5px 5px 0 var(--paper-deep); text-align: center; }
+    .book-art.rust { background: #815b49; }
+    .book-art small { font-size: 8px; letter-spacing: .16em; text-transform: uppercase; }
+    .book-art strong { font-family: var(--serif); font-size: 19px; font-weight: 400; line-height: 1.35; }
+    .book-art em { font-family: var(--serif); font-size: 10px; }
+    .book h3 { margin: 2px 0 8px; font-size: 21px; line-height: 1.4; }
+    .book p { margin-bottom: 14px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .status { display: inline-block; margin: 0 0 12px; color: var(--rust); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .read-link { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+    .project-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+    .project { padding: 25px 24px 27px; border-top: 2px solid var(--green); background: rgba(255,255,255,.42); }
+    .project h3 { margin: 4px 0 12px; font-size: 21px; line-height: 1.45; }
+    .project p { margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .project .status { margin-bottom: 8px; }
+    .essay-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 44px; }
+    .essay { padding: 21px 0; border-top: 1px solid var(--line); }
+    .essay h3 { margin: 0 0 7px; font-size: 18px; line-height: 1.45; }
+    .essay p { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+    .essay a { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
+    .about-layout { display: grid; grid-template-columns: 1.35fr .65fr; gap: 72px; align-items: start; }
+    .about-copy p { max-width: 720px; color: #515c56; }
+    .credentials { padding: 25px 26px; background: var(--paper-deep); }
+    .credentials h3 { margin-bottom: 14px; font-size: 18px; }
+    .credentials p { margin: 0 0 15px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .credentials p:last-child { margin-bottom: 0; }
+    .education-band { background: var(--paper-deep); }
+    .education-band .intro { margin-bottom: 20px; }
+    .education-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+    .education-links a { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+    .contact-band { padding: 76px 0; background: var(--green-deep); color: #f5f1e8; }
+    .contact-band h2 { margin-bottom: 12px; }
+    .contact-band p { max-width: 580px; color: #d9ded8; }
+    .contact-band a { color: #e4c6a9; }
+    footer { padding: 25px 0; color: var(--muted); font-size: 11px; letter-spacing: .06em; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 850px) {
+      .topline-inner { padding: 17px 0; align-items: flex-start; flex-direction: column; gap: 12px; }
+      nav { justify-content: flex-start; gap: 8px 16px; }
+      .hero { padding: 82px 0; }
+      .book-grid { grid-template-columns: 1fr; }
+      .project-list { grid-template-columns: 1fr; }
+      .about-layout { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(var(--measure), calc(100% - 34px)); }
+      .section { padding: 64px 0; }
+      .book { grid-template-columns: 104px 1fr; gap: 18px; padding: 17px; }
+      .book-art { min-height: 175px; padding: 12px 8px; }
+      .book-art strong { font-size: 15px; }
+      .book h3 { font-size: 18px; }
+      .essay-grid { grid-template-columns: 1fr; }
+      footer .wrap { flex-direction: column; gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .hero {background:linear-gradient(90deg,rgba(16,35,29,.86),rgba(16,35,29,.42)),url('assets/Lake%20Wallenpaupack%20and%20Docks.jpg') center 52%/cover no-repeat;min-height:460px;display:flex;align-items:center}.hero:after{display:none}.hero .wrap{width:100%}.hero .eyebrow,.hero-note{color:#f5e8d7}.portfolio-cover{display:block;width:100%;max-width:180px;height:auto;object-fit:contain;box-shadow:0 6px 16px #0002;margin:0 0 18px}.project .portfolio-cover{float:left;width:112px;margin:0 20px 12px 0}.project{display:flow-root}.author-portrait{width:100%;height:auto;border-radius:3px;margin-bottom:22px}.photo-credit{font-size:11px;color:#eee;margin-top:20px}@media(max-width:550px){.hero{min-height:390px}.project .portfolio-cover{width:90px}}.published-cover{width:100%;height:auto;align-self:start;box-shadow:5px 5px 0 var(--paper-deep);display:block}.hero{background-image:linear-gradient(90deg,rgba(16,35,29,.72),rgba(16,35,29,.24)),url("assets/Lake%20Wallenpaupack%20and%20Docks.jpg");background-size:cover;background-position:center;}.notebook-feature{max-width:850px;padding:clamp(22px,5vw,48px);border:1px solid #b9c5b8;background:#f4f1e8;color:#263e32;border-left:4px solid #476653}.notebook-feature h3{font-size:clamp(24px,4vw,36px);margin:10px 0}.notebook-context{font-size:.95rem;line-height:1.6}.notebook-verse{font-family:'Libre Baskerville',Georgia,serif;line-height:1.9;font-size:clamp(15px,2vw,18px);margin:24px 0;overflow-wrap:break-word}.notebook-feature + .notebook-feature{margin-top:24px}.notebook-series{font-size:clamp(22px,3vw,30px);margin-top:30px}.shore-photo{margin:24px 0}.shore-photo img{display:block;width:auto;max-width:100%;max-height:640px;height:auto;margin:auto;border-radius:4px}.shore-photo figcaption{font-size:.85rem;text-align:center;margin-top:10px;line-height:1.5}</style>
 </head>
-<body data-spy="scroll" data-target=".navbar" data-offset="40" id="home">
-    <a href="components.html" class="btn btn-primary btn-component" data-spy="affix" data-offset-top="600"><i class="ti-shift-left-alt"></i> Components</a>
-    <header class="header">
-        <div class="container">
-
-            <div class="header-content">
-                <h4 class="header-subtitle" ></h4>
-                <h1 class="header-title">Walter Bowne</h1>
-                <h6 class="header-mono" >Writer | Educator </h6>
-<!--                <button class="btn btn-primary btn-rounded"><i class="ti-printer pr-2"></i>Print Resume</button> -->
-            </div>
-        </div>
-    </header>
-    <nav class="navbar sticky-top navbar-expand-lg navbar-light bg-white" data-spy="affix" data-offset-top="510">
-        <div class="container">
-            <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse mt-sm-20 navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav mr-auto">
-                    <li class="nav-item">
-                        <a href="#home" class="nav-link">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#about" class="nav-link">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#resume" class="nav-link">Experience</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#service" class="nav-link">Publications</a>
-                    </li>
-                </ul>
-                <ul class="navbar-nav brand">
-                    <img src="assets/imgs/avatar.jpg" alt="" class="brand-img">
-                    <li class="brand-txt">
-                        <h5 class="brand-title">Walter Bowne</h5>
-                        <div class="brand-subtitle"> Writer | Educator </div>
-                    </li>
-                </ul>
-                <ul class="navbar-nav ml-auto">
-                    <li class="nav-item">
-                        <a href="#portfolio" class="nav-link">Photo Gallery</a>
-                    </li>
-
-                    <li class="nav-item last-item">
-                        <a href="#contact" class="nav-link">Contact</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <div class="container-fluid">
-        <div id="about" class="row about-section">
-            <div class="col about-card">
-                <h3 class="font-weight-light">Profile</h3>
-                <span class="line mb-5"></span>
-                <h5 class="mb-3"> Writer | Humorist | Educator </h5>
-                <p class="mt-20">Walter Bowne is not your average English instructor. With a quarter-century of teaching experience spanning high school and college classrooms, he's part educator, part humorist, and full-time word wrangler. Armed with degrees from Rowan University and Arcadia University, and literary adventures that took him as far as Newcastle-upon-Tyne, Walter has transformed countless student lives through the power of language, laughter, and learning.
-
-                    He now teaches English at East Stroudsburg University. He was an English teacher for twenty-five years, but could not retire from the classroom, but has revved up the writing.
-                    
-                    A prolific writer with over 597 published pieces, Walter's work has graced the pages of the Philadelphia Inquirer, Philadelphia Stories, Chicago Tribune, and numerous literary magazines. His wit has found homes in publications like The Satirist, British Humour, and MuddyUm, where humor meets insight. When he's not crafting hilarious essays or guiding students through the intricacies of American literature, he's podcasting, lecturing on YouTube, and proving that English professors can be both scholarly and seriously funny.
-                    
-                    Walter brings his unique blend of academic rigor and comedic timing to everything he does. Lamentations of a Trophy Husband is the first of what he hopes to be a book a month (as he has stored up too much material as a teacher under a “gag” order not to write what may “harm children.”
-                    
-                    His work promises to be a laugh-out-loud journey through the absurdities of modern life, filtered through the lens of a teacher who's seen it all and lived to write about it. So buckle up for a wild ride through Walter Bowne's world—where education meets entertainment, and every page turn is a lesson in laughter.
-                    
-                    He literally, and figuratively, lives in two states, New Jersey and Pennsylvania with his wife of almost thirty years, Mary Jane. They have two daughters in graduate school.
-                    
-                    The family proudly “owns” thirty-two goldfish in the outside pond, now frozen, but with a heater to keep a hole for the oxygen. It’s all about the oxygen.
-                        <hr>
-                <h3 class="font-weight-light">Personal Info</h3>
-                <span class="line mb-5"></span>
-                <ul class="mt40 info list-unstyled">
-                    <li><span>LinkedIn</span> : <a href="https://www.linkedin.com/in/walter-t-bowne-7867b510/">Walter Bowne</a></li>
-                    <li><span>Medium Publications</span> : <a href="https://medium.com/@the4bownes"> View Medium </a></li>
-                    <li><span>Muck Rack </span> : <a href="https://muckrack.com/walter-bowne/bio"> View Comprehensive List of Publications </a></li>
-                    <li><span>YouTube </span> : <a href="https://www.youtube.com/@MrWalterthomas"> View YouTube </a></li>
-                    <li><span>Spotify </span> : <a href="https://open.spotify.com/show/3Ae2zuGNdXhJX6OHgLJ1v1?si=49bf0035fa4746e4&nd=1&dlsi=06f4af240ad1461e"> View "Down with Bowne" Podcast </a></li>
-                    <li><span>Amazon Bookstore </span> : <a href="https://www.amazon.com/Lamentations-Trophy-Husband-Walter-Bowne-ebook/dp/B0DQXBR78G/ref=sr_1_1?crid=1GGNR29TE98BK&dib=eyJ2IjoiMSJ9.BjzCWoFlq1vIgG7Fm_nfGYQbyDUQAcmFcZaqKumGcDk.s3h-WjRbe4PxnWvJ06FHGwUSYvx7GJwtnNY-INQPSB8&dib_tag=se&keywords=Walter+Bowne+Lamentations&qid=1736532573&s=digital-text&sprefix=walter+bowne+lamentations%2Cdigital-text%2C112&sr=1-1"> View "Lamentations of a Trophy Husband" on Amazon </a></li>
-                    <li>
-    <span>Resume</span> : 
-    <a href="assets/Walter Bowne CV.pdf" target="_blank" rel="noopener noreferrer">
-        View
-    </a>
-</li>
-                
-                </ul>            
-
-</div>
-
-            <div class="col-lg-4 about-card">
-                <h3 class="font-weight-light">My Interests</h3>
-                <span class="line mb-5"></span>
-                <div class="row">
-                    <div class="col-1 text-danger pt-1"><i class="ti-rocket icon-lg"></i></div>
-                    <div class="col-10 ml-auto mr-3">
-                        <h6>Creative Writing</h6>
-                        <p class="subtitle"> </p>
-                        <hr>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-1 text-danger pt-1"><i class="ti-light-bulb icon-lg"></i></div>
-                    <div class="col-10 ml-auto mr-3">
-                        <h6>Journalism</h6>
-                        <p class="subtitle"></p>
-                        <hr>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-1 text-danger pt-1"><i class="ti-stats-up icon-lg"></i></div>
-                    <div class="col-10 ml-auto mr-3">
-                        <h6>Education</h6>
-                        <p class="subtitle"></p>
-                        <hr>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-1 text-danger pt-1"><i class="ti-world icon-lg"></i></div>
-                    <div class="col-10 ml-auto mr-3">
-                        <h6>Humor</h6>
-                        <p class="subtitle"></p>
-                        <hr>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-1 text-danger pt-1"><i class="ti-vector icon-lg"></i></div>
-                    <div class="col-10 ml-auto mr-3">
-                        <h6>Multi-Media</h6>
-                        <p class="subtitle"></p>
-                        <hr>
-                    </div>
-                </div>
-                <!-- Embedded YouTube Video -->
-                <div class="row mt-4">
-                    <h6 class="title text-danger">Featured YouTube Videos</h6>
-                    <div class="col-12">
-                        <iframe 
-                            width="100%" 
-                            height="315" 
-                            src="https://www.youtube.com/embed/OByPyv1iH9c" 
-                            title="YouTube video player" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen>
-                        </iframe>
-                    </div>
-                </div>
-            </div>
-        </div>
+<body>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <a class="wordmark" href="#home">Walter Bowne</a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#books">Books</a>
+        <a href="#notebook">Writer’s Notebook</a>
+        <a href="#projects">Literary Projects</a>
+        <a href="#essays">Essays &amp; Publications</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
+  </div>
 
-    <!--Resume Section-->
-    <section class="section" id="resume">
-        <div class="container">
-            <h2 class="mb-5"><span class="text-danger">My</span> Expertise</h2>
-            <div class="row">
-                <div class="col">
-                    <div class="card">
-                       <div class="card-header">
-                            <div class="mt-2">
-                                <h4>Education</h4>
-                                <span class="line"></span>  
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <h6 class="title text-danger">Bachelor of Arts in English and Education</h6>
-                            <P>Rowan University, Glassboro, NJ </P>
-                            <h6 class="title text-danger">Master of Arts in English/Rhetoric</h6>
-                            <P>Arcadia University, Glenside, PA</P>
-                            <h6 class="title text-danger">Study Abroad Programme in Literature</h6>
-                            <P>Northumbria University, Newcastle-upon-Tyne, UK</P>
-                            <hr></div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                             <div class="mt-2">
-                                 <h4>Employment</h4>
-                                 <span class="line"></span>  
-                             </div>
-                         </div>
-                         <div class="card-body">
-                             <h6 class="title text-danger">East Stroudsburg University, East Stroudsburg, PA</h6>
-                             <P>Taught 3 courses of College Comp II and
-                                one course of Elements of Composition </P>
-                             <h6 class="title text-danger">Eastern Regional High School, Voorhees, NJ</h6>
-                             <P>Instructed AP Language and Composition courses.</P>
-                             <P>Achieved recognition on the College Board AP Honor Roll for
-                                teaching excellence.</P>
-                             <P>Advised and led the school newspaper, The Voyager</P>
-                             <h6 class="title text-danger">Rowan University, Glassboro, NJ</h6>
-                             <P>Developed and delivered Public Speaking courses</P>
-                             <P>Taught College Composition I and II</P>
-                             <P>Introduced students to Literature</P>
-                             <h6 class="title text-danger">Jefferson University, Philadelphia, PA</h6>
-                             <P>Taught Fundamentals of Writing to Basic Skills freshman </P>
-                             <hr></div>
-                     </div>
-                    <div class="card">
-                       <div class="card-header">
-                            <div class="pull-left">
-                                <h4 class="mt-2">Summary</h4>
-                                <span class="line"></span>  
-                            </div>
-                        </div>
-                        <div class="card-body pb-2">
-                            <P> Refined educational techniques to ensure inclusive learning
-                                environment resulting in improved confidence and engagement for
-                                introverted learners. </P>
-                            <hr>
-                            <P> Incorporated Universal Design of Learning principles into the
-                                curriculum to support learning outcomes for diverse learners. </P>
-                            <hr>
-                            <P> Incorporated formative assessments throughout career </P>
-                            <hr>
-                            <P> Walter has served as an editor for publications and the proprietor of
-                                Word Garden, LLC. Prior to education, he excelled in sales for
-                                educational travel and as an admissions sales rep for colleges and
-                                universities. </P>
-                            <hr>
-                            <P> Incrementally developed the school newspaper the Voyager
-                                between 1999 and 2024 taking it from a Xerox copy to an award-
-                                winning publication with a social media presence on Spotify,
-                                YouTube, and Instagram. </P>
-                            <hr>
-                            <P> Served as a career coach in the role of Journalism advisor inspiring
-                                students to pursue careers at top level news organizations such as
-                                Billboard, The Washington Post, Vanity Fair Philadelphia Enquirer,
-                                Boston Globe, and many other media outlets. </P>
-                            <hr>
-                            <P> Provided an equitable way to provide college admission preparation
-                                for low-income students </P>
-                            <hr>
-                            <P> Walter is set to publish The Lamentations of a Trophy Husband, and a
-                                James Joyce collection, A Journey Through Dubliners. </P>
-                            <hr>
-                    </div>
+  <header class="hero" id="home">
+    <div class="wrap">
+      <p class="eyebrow">Writer · Educator · Observer</p>
+      <h1>The Art of Paying Attention</h1>
+      <p class="hero-copy">Stories about the complicated business of being human.</p>
+      <p class="hero-note">Novelist · Essayist · Poet · Professor</p><p class="photo-credit">Lake Wallenpaupack, Pennsylvania · Photograph by Walter Bowne</p>
+    </div>
+  </header>
 
+  <main>
+    <section class="section" id="notebook"><div class="wrap"><p class="section-kicker">Notes from a life in words</p><h2>From the Writer’s Notebook</h2><p class="intro">A changing selection of poems, essays, observations, and passages from my writing desk—and sometimes from the deck of a boat.</p><h3 class="notebook-series">Notes from the Lake</h3><p class="intro">Three poems and a personal essay from a summer on Lake Wallenpaupack.</p><article class="notebook-feature"><p class="section-kicker">Poem one · An excerpt</p><h3>Wallenpaupack</h3><p class="notebook-context">Written aboard a pontoon boat on a misty day on Lake Wallenpaupack, Pennsylvania. From the poetry collection <em>Unreal Cities</em>.</p><div class="notebook-verse">The lake is mine. No —<br>I’m alone on the lake. No —<br>The lake is so calm it doesn’t even whisper. No —<br>The lake doesn’t even whisper. <em>Better.</em><br><br><span aria-label="Excerpt omitted">…</span><br><br>No need to call me captain as nature has no use for titles or degrees,<br>But it does honor presence.</div><p class="notebook-context">— Walter Bowne</p></article><article class="notebook-feature"><p class="section-kicker">Poem two · An excerpt</p><h3>The Wet Kiss</h3><p class="notebook-context">A day aboard the pontoon boat brings back memories of my father’s cabin cruiser at the Jersey Shore, and reflections on love, vulnerability, and knowing when to ask for help.</p><div class="notebook-verse">His boat was not recreation or diversion.<br>It was essential to his DNA: a sanctuary.<br>A chapel of his own at the Jersey Shore.<br>He did not have much, not after the divorce,<br>But he had his boat, The Wet Kiss.<br><br>…<br><br>I knew a little about love,<br>But not enough to know when to leave it alone<br>Until I was better equipped.<br><br>And no one is ever fully equipped when it comes to love.</div><p class="notebook-context">— Walter Bowne</p></article><article class="notebook-feature"><p class="section-kicker">Poem three · An excerpt</p><h3>I Graduated, Too</h3><p class="notebook-context">After twenty-five years in public school teaching, a new life on the water offers an unexpected education in patience, encouragement, and gratitude.</p><div class="notebook-verse">That’s what youth can teach: presence and patience.<br>That fearlessness I had when young.<br>A high-five yesterday from this young captain<br>Who lingered after his time to watch me dock.<br>“Sweet, just like I showed you!”<br><br>Such support and encouragement rarely seen before in my career.<br><br>…<br><br>The sounds I hear:<br>This pen over paper,<br>The black ink not to create a screen but to make sense of that dream.<br>A splinter of sound of the rope against the wood,<br>Pulling on the cleat.<br>The rubber against the dock that sounds more gentle than school bells.<br>A fair trade-off:<br>A career as a teacher with this life now on the water.</div><p class="notebook-context">— Walter Bowne</p></article><article class="notebook-feature"><p class="section-kicker">Personal essay · An excerpt</p><h3>Two Walters, One Shoreline</h3><figure class="shore-photo"><img src="assets/Kayak%20on%20Rock%202.JPG" alt="Red and yellow kayak pointing toward sunlight on Lake Wallenpaupack" loading="lazy"><figcaption>My kayak on the shoreline of Lake Wallenpaupack, during a period of reflection and transition. Photograph by Walter Bowne.</figcaption></figure><p class="notebook-context">From <em>Exit 3 Epiphanies: From the Turnpike to the Pond</em>. A return to the shoreline of Lake Wallenpaupack becomes a reflection on retirement, reinvention, and the unexpected continuities between teaching and captaining a boat.</p><div class="notebook-verse"><p>My mission was simple: kayak on Lake Wallenpaupack and figure out life.</p><p>…</p><p>I triangulate between Walter then on the shore, and Captain Walter on the water. One, drifting, and the other, now cruising along the shady shoreline of Shuman Point, mindful of those anchored for fishing or swimming. Many relish the rise and fall of the water, and the frolic of light on the darkening waters on the last tour of the day.</p><p>…</p><p>On the last tour of the day, yesterday, between slow wake speed and neutral, I shared a condensed version of this story. The sun sparkled on the lake, “I call that rock there,” I said pointing, “Retirement rock. Now I just wave to Walter there on the rock.”</p></div><figure class="shore-photo"><img src="assets/Kayak%20on%20Rock%201.JPG" alt="Red and yellow kayak resting on a pebbled wooded shoreline" loading="lazy"><figcaption>A closer view of the kayak along the shoreline. Photograph by Walter Bowne.</figcaption></figure><p class="notebook-context">— Walter Bowne</p></article><article class="notebook-feature"><p class="section-kicker">Moments of Stillness · Video</p><h3>December in the Pennsylvania Woods</h3><p class="notebook-context">Sometimes the best thing a writer can do is put down the pen and listen.</p><video controls playsinline preload="none" aria-label="A short video of the snowy Pennsylvania woods" style="display:block;width:100%;max-height:520px;background:#263e32;border-radius:4px"><source src="assets/snowy%20walk%20in%20backyard%20in%20LAke%20Ariel.mp4">Your browser does not support embedded video. <a href="assets/snowy%20walk%20in%20backyard%20in%20LAke%20Ariel.mp4">Open the video</a>.</video><p class="notebook-context">— Video by Walter Bowne</p></article></div></section>
+<section class="section" id="books">
+      <div class="wrap">
+        <p class="section-kicker">Published books</p>
+        <h2>Books</h2>
+        <p class="intro">Two very different ways of looking at life: one through the lingering wake of family, memory, and loss; the other through the comic indignities of marriage, parenthood, and getting older.</p>
+        <div class="book-grid">
+          <article class="book">
+            <img class="published-cover" src="assets/No%20Wake.png" alt="Cover of No Wake" loading="lazy">
+            <div>
+              <span class="status">Published · Fiction</span>
+              <h3>No Wake</h3>
+              <p>A collection of interconnected short fiction exploring family relationships, childhood, loss, memory, obligation, and redemption against the maritime landscapes of the Eastern Seaboard.</p>
+              <a class="read-link" href="https://www.amazon.com/dp/B0DXW2RCP6" target="_blank" rel="noopener noreferrer">Find the book on Amazon ↗</a>
             </div>
-                </div>
-<!-- Write your comments here -->
-            <div class="row">
-                <div class="col">
-                    <div class="card">
-                       <div class="card-header">
-                            <div class="pull-right">
-                                <h4>Skills & Experience</h4>
-                                <span class="line"></span>  
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <h6 class="title text-danger">PRINT AND ONLINE PUBLICATIONS</h6>
-                            <h6>MATLAB</h6>
-                            <h6>Philadelphia Inquirer, Chicago Tribune, Buffalo News</h6>
-                            <h6>NJ Spotlight, The Courier Post</h6>
-                            <h6>Parent Magazine</h6>
-                            <h6>The Environment</h6>
-                            <h6>NEA Magazine</h6>
-                            <h6>Rowan Today </h6>
-                            <h6>Philadelphia Stories</h6>
-                            <h6>Educate</h6>
-                            <h6>The Satirist, The Humorist, The Big Jewel</h6>
-                            <h6>Inkwell, Essays and Fictions, Sixfold (fiction, print)</h6>
-                            <h6>Books Are Our Superpower (78 book reviews)</h6>
-                            <h6>MuddyUm (satire and humor) - 63 pieces</h6>
-                            <h6>The Writing Cooperative, Writer’s Blokke</h6>
-                            <h6>The Riff (music)</h6>
-                            <h6>The Masterpiece</h6>
-                            <h6>Lit Up (fiction)</h6>
-                            <h6>Paper Poetry, The Lark, Poetry in Form</h6>
-                            <h6>The Haven, Jane Austen’s Wastebasket (humor)</h6>
-                            <h6>Illumination, Age of Awareness</h6>
-                            <h6>Curiosity, My Selections, PS I Love You</h6>
-                            <hr>
-                            <h6 class="title text-danger">PROFESSIONAL PUBLICATIONS</h6>
-                            <h6>Bowne, W. 2009. ”Pride and Regret. How I reached one student and didn't reach out to another.” In NEA Today, (Vol 27, Issue 6, pp. 60. National Education Association of The United States.</h6>
-                            <hr>
-                            <h6 class="title text-danger">CONFERENCES</h6>
-                            <h6>- Presented “How to Get Political” at The Garden State Scholastic Press Association at Rutgers for New Jersey student journalists.</h6>
-                            <h6>- Presented “How to Use a Smartphone in Getting the Story” at The Garden State Scholastic Press Association at Rutgers for New Jersey student journalists. </h6>
-                            <h6>- Taught Summer Journalism Conference at Rutgers</h6>
-                            <hr>
-                            <h6 class="title text-danger">LEADERSHIP</h6>
-                            <h6>- Walter spearheaded the development and ongoing success of The
-                            College Essay Program for rising juniors for twenty-two years</h6>
-                            <h6>- Walter led the Summer Teaching Committee in designing a Peer-to-
-                            Peer Teaching Observation initiative, while also crafting media
-                            materials to promote the program.</h6>
-                            <h6>- For sixteen years, Walter Bowne served as the summer leadership
-                            co-advisor and motivational instructor for the Student Alliance,
-                            fostering the development of student leaders and mentors.</h6>
-                            <h6>- Walter has actively contributed to educational committees focused
-                            on revising summer reading programs, enhancing Supporting
-                            Effective Teaching initiatives, and developing coursework centered
-                            on Social Emotional Learning.</h6>
-                            <h6>- For ten years, Walter has dedicated after-school guidance in writing
-                            and reading skills through Academic Support programs.</h6>
-                            <hr>
-                            
-
-
-                        </div>
-                    </div>
-               
-
+          </article>
+          <article class="book">
+            <img class="published-cover" src="assets/Lamentations.png" alt="Cover of The Lamentations of a Trophy Husband" loading="lazy">
+            <div>
+              <span class="status">Published · Humor / Essays</span>
+              <h3>The Lamentations of a Trophy Husband</h3>
+              <p>Funny, candid essays about youth, marriage, parenthood, memory, and the everyday absurdities that become stories when you live long enough to recognize them.</p>
+              <a class="read-link" href="https://www.amazon.com/Lamentations-Trophy-Husband-Walter-Bowne-ebook/dp/B0DQXBR78G/ref=sr_1_1?crid=1GGNR29TE98BK&dib=eyJ2IjoiMSJ9.BjzCWoFlq1vIgG7Fm_nfGYQbyDUQAcmFcZaqKumGcDk.s3h-WjRbe4PxnWvJ06FHGwUSYvx7GJwtnNY-INQPSB8&dib_tag=se&keywords=Walter+Bowne+Lamentations&qid=1736532573&s=digital-text&sprefix=walter+bowne+lamentations%2Cdigital-text%2C112&sr=1-1" target="_blank" rel="noopener noreferrer">Find the book on Amazon ↗</a>
             </div>
+          </article>
         </div>
+      </div>
     </section>
 
-    <section class="section" id="service">
-        <div class="container">
-            <h2 class="mb-5 pb-4"><span class="text-danger">Featured</span> Publications</h2>
-            <div class="row">
-                <div class="blog-card">
-                            <div class="img-holder">
-                                <img src="assets/imgs/blog1.jpg" alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page">
-                            </div>
-                            <div class="content-holder">
-                                <h6 class="title">Lamentations of a Trophy Husband</h6>
-        
-                                <p class="post-details">
-                                    <a href="#">Amazon Bookstore</a>
-                                </p>
-                                
-                                <p>Trophy Husband: Midlife, Mishaps, and Marital Misadventures
+    <section class="section" id="projects"><div class="wrap"><p class="section-kicker">From the writing desk</p><h2>Manuscripts Seeking Publication</h2><p class="intro">These six unpublished projects are currently being pitched to agents and editors. Cover artwork is conceptual and does not indicate commercial publication.</p><div class="project-list"><article class="project"><img class="portfolio-cover" src="assets/Passages.jpeg" alt="Concept artwork for Passages: Stories of the Sacred, the Profane, and the Absurd" loading="lazy"><span class="status">Literary fiction · 90,000 words · On submission</span><h3>Passages: Stories of the Sacred, the Profane, and the Absurd</h3><p>A contemporary answer to Mark Twain’s <em>The Innocents Abroad</em>, <em>Passages</em> is a novel of interconnected stories about thirty-six American pilgrims thrown together on a European motorcoach tour, strangers who discover they are carrying far more of each other’s grief and evasions than they intended.</p><p>At its emotional center is Arthur Sterling, a Classics professor secretly following his estranged daughters across Europe, collecting relics of their childhoods in a hotel room he has never let them see. When Arthur dies in Rome, his absence becomes the catalyst that cracks everyone else open. Tour director Geoffrey Snow confronts his fear of becoming Arthur; Douglas and Caroline Michalski rediscover each other when forced offline; and Matthew Brooks decides to reach out to his own estranged daughter before it is too late.</p><p>The novel argues that transformation requires witness—that presence, offered and received, is the rarest and most redemptive thing one person can give another. Nobody gets an easy resolution, but something shifts in the people left behind.</p><p style="font-size:12px;color:var(--muted)">Concept artwork · Unpublished project</p></article><article class="project"><img class="portfolio-cover" src="assets/The%20Nixie%20of%20der%20Weiher.png" alt="Concept artwork for The Nixie of der Weiher" loading="lazy"><span class="status">Upmarket historical fiction · 123,000 words · Completed · On submission</span><h3>The Nixie of der Weiher</h3><p>In 1848 Bavaria, a university student returns home expecting grief—but discovers that his grandfather’s secret extends far beyond death. For fifty years, Opa Heider conducted clandestine experiments in a hidden alpine hollow, claiming to have “rescued” a water spirit. The journals he leaves behind suggest otherwise.</p><p>Inspired by German folklore and set during the Revolutions of 1848, <em>The Nixie of der Weiher</em> follows Heinrich Heider as he discovers a nixie sustained by an unstable chemistry of devotion, guilt, and control—a being neither fully mythic nor human, and the linchpin of a mystery that implicates his entire family.</p><p>As revolutionary unrest fractures his village, a reactionary sect targets migrant laborers, echoing the fear of the unknown that shaped his grandfather’s actions. As deaths mount and old secrets surface, Heinrich must choose between destroying what his grandfather built or releasing it—a decision that risks unraveling his inherited identity and asks what any of us owe to the stories our families hand down.</p><p style="font-size:12px;color:var(--muted)">Concept artwork · Unpublished project</p></article><article class="project"><img class="portfolio-cover" src="assets/New%20Thaddeus.jpeg" alt="Concept artwork for The Escapades of Thaddeus Littleman: A London Lad in the Jersey Pines" loading="lazy"><span class="status">Upper middle grade fiction · Adult crossover appeal · 50,000 words · Completed · On submission</span><h3>The Escapades of Thaddeus Littleman: A London Lad in the Jersey Pines</h3><p><strong>Bertie Wooster meets the Jersey Devil.</strong></p><p>When twelve-year-old Thaddeus Littleman—bookish, precocious, and constitutionally incapable of shutting up—is uprooted from Highgate, London, to the Pine Barrens of South Jersey following his mother’s accidental death, he arrives armed with a seersucker jacket, a stuffed porcupine named Puddles, and a firm conviction that civilisation does not exist in Atco, New Jersey. He is wrong about most of this.</p><p>What begins as a fish-out-of-water comedy becomes something larger: a summer of paintball wars, an ill-fated goldfinch, a revenge prank involving a bird’s mating call, and a canoe trip engineered to strand his father and a secret aunt on a Pine Barrens island until they talk. Slowly, reluctantly, accidentally, Thaddeus belongs somewhere again.</p><p>At its heart, this is a grief novel that never announces itself as one. Thaddeus is twelve, funny, and terrified, and he uses every word in his considerable vocabulary to avoid saying what he cannot yet say. The American man he has always called The Father might finally become, on a beach in Ocean City with Byron between them, simply Dad.</p><p><em>Thaddeus first appeared in the margins of Bowne’s AP English vocabulary tests, where students fell in love with his voice before he knew there was a novel.</em></p><p style="font-size:12px;color:var(--muted)">Concept artwork · Unpublished project</p></article><article class="project"><img class="portfolio-cover" src="assets/Dubliners%20Front%20Cover.jpeg" alt="Concept artwork for Journey Through Dubliners: Scholarship Made Accessible" loading="lazy"><span class="status">Literary nonfiction · 45,000 words · Completed · On submission</span><h3>Journey Through Dubliners: Scholarship Made Accessible</h3><p>When Bowne gave eighth graders in northeastern Pennsylvania passages from “Araby” and “Eveline,” without background or criticism, their responses revealed genuine literary insight. Later, when “Araby” appeared on their diocesan exam, they were ready for it. The experience confirmed what decades of reading and teaching Joyce had already suggested: the wall surrounding <em>Dubliners</em> is cultural, not textual. The right guide can bring it down.</p><p>This collection of essays explores all fifteen stories for the general literary reader who wants to engage seriously with Joyce without a graduate degree as a prerequisite. It examines the enduring human consequences of nationality, religion, class, and paralysis, drawing connections across cultures and generations—from “Ivy Day in the Committee Room” to Ernest Gaines’s <em>A Lesson Before Dying</em>.</p><p>Drawing on twenty-seven years in the classroom and a lifetime of reading Joyce, Bowne weaves major critical voices into accessible close readings. Four essays on “The Dead” explore character, craft, soundscape, and the Irish Literary Revival. This is serious literary criticism for readers who want to be challenged rather than credentialed.</p><p style="font-size:12px;color:var(--muted)">Concept artwork · Unpublished project</p></article><article class="project"><img class="portfolio-cover" src="assets/THE%20GREAT%20GATSBY%20COMPANION.jpg" alt="Concept artwork for The Great Gatsby Companion: Fitzgerald for Everyone" loading="lazy"><span class="status">Literary nonfiction · 45,000 words projected · On submission</span><h3>The Great Gatsby Companion: Fitzgerald for Everyone</h3><p>What happens when we read <em>The Great Gatsby</em> not simply as a novel, but as a poem in prose? This critical companion invites general readers, undergraduates, and advanced secondary students to explore Fitzgerald’s masterpiece through more than twenty thematic essays.</p><p>Drawing on one of 1,800 hand-printed copies of the Éditions des Saints Pères facsimile of Fitzgerald’s handwritten manuscript, Bowne examines the author’s creative decisions: “clothes” becoming “costume” for Myrtle Wilson, and “boat” becoming “boats” in the celebrated final line, transforming a personal elegy into a universal statement about time and loss.</p><p>Essays explore color symbolism, water imagery, narrative unreliability, Keats and T.S. Eliot, gender, the American Dream, and Fitzgerald’s life. Drawing on twenty-five years of teaching the novel, Bowne argues that its poetic qualities account both for its enduring power and for the difficulties of adapting it to film.</p><p><em>Approximately 35,000 words drafted; three additional chapters in progress.</em></p><p style="font-size:12px;color:var(--muted)">Concept artwork · Unpublished project</p></article><article class="project"><img class="portfolio-cover" src="assets/Final%20Cover.jpeg" alt="Concept cover for Exit 3 Epiphanies" loading="lazy"><span class="status">Memoir in essays · On submission</span><h3>Exit 3 Epiphanies: From the Turnpike to the Pond</h3><p><strong>Rooted, not ranked.</strong></p><p>My wife woke up in the Cotswolds on our honeymoon. I had told her we were stopping near the airport in London. I had Overfocused ADD and Wales on my mind, and she has been the anchor of my better self ever since. That marriage—thirty-one years of it, honest and sometimes unflattering—is at the heart of <em>Exit 3 Epiphanies</em>.</p><p>The collection traces my journey from restless New Jersey boy—child of divorce, Holiday Inn bellhop, wanderer through Scotland and Spain—to a man who finds his deepest peace digging ponds in the Pennsylvania woods. Five thematic sections move from origins through wandering, cultural reckoning, and honest self-examination, arriving, finally, at still water.</p><p>Along the way I reckon with a father who threw baseballs at carnival games to prove something he couldn’t name, a Scottish woman whose obituary I found thirty years too late, and a Confederate flag on a Virginia highway the day after my daughter graduated from Georgia Tech. Like Harrison Scott Key and Brian Doyle, I’m interested in comedy and grief living in the same moment.</p><p>My essays have appeared in <em>The Philadelphia Inquirer, The Courier-Post, Philadelphia Stories, The Satirist</em>, and <em>Parenting Magazine</em>. On Medium, I have developed an audience of 5,200 readers, with more than 32 essays selected for editorial curation.</p><p style="font-size:12px;color:var(--muted)">Concept artwork · Unpublished project</p></article></div><p class="intro" style="margin-top:30px">For agents and editors: manuscript materials and further information are available upon request.</p><h2>Other Literary Projects</h2><div class="project-list"><article class="project"><img class="portfolio-cover" src="assets/Dreamy%20Westward%20Excursion%20Book%20Cover.png" alt="Concept artwork for Travels with Wally Chapstick &amp; Company: The Westward Excursion of 1988" loading="lazy"><span class="status">Travel journals</span><h3>Travels with Wally Chapstick &amp; Company: The Westward Excursion of 1988</h3><p>In the summer of 1988, a young Walter Bowne traveled west for three weeks with his mother, brother, and sister. Inspired by John Steinbeck’s <em>Travels with Charley</em>, this travel memoir preserves the youthful voice of the original journal, whose general prologue is dated February 1989.</p><p>Part family chronicle, part American road narrative, the book captures the wonder of the open road, the landscapes of the American West, and the exuberance of a young writer discovering the world and himself. It offers a glimpse of family travel before smartphones and digital navigation, and a testament to the beauty and joy of life intended for generations to come.</p><p><em>“Many avenues of the unknown await the unsuspecting adventurer.” — Walter Bowne, February 1989.</em></p><p style="font-size:12px;color:var(--muted)">Concept artwork · Unpublished project</p></article><article class="project"><img class="portfolio-cover" src="assets/Unreal%20Cities.png" alt="Concept cover for Unreal Cities" loading="lazy"><span class="status">Poetry collection · 103 pages</span><h3>Unreal Cities</h3><p>Original poems exploring memory, place, love, time, and belonging. <a href="#notebook">Read an excerpt from “Wallenpaupack.”</a></p></article></div></div></section>
 
-                                    What happens when a college professor discovers he’s been downgraded from “romantic hero” to reluctant eye candy—better suited to dad jokes and bathroom breaks than swooning audiences? In this laugh-out-loud collection of essays, Walter Bowne—self-proclaimed Trophy Husband—explores the hilarity and heartbreak of midlife, love, and the absurdity of the everyday.
-                                    
-                                    With the wit of David Sedaris and the unapologetic honesty of Nora Ephron, Bowne examines his transformation into a “Four Season Father” (equal parts Peter Griffin, Phil Dunphy, Homer Simpson, and Clark Griswold) while grappling with the cognitive dissonance of being both a James Joyce enthusiast and someone who fumbles through attempts at “rizz.”
-                                    
-                                    From his high school punk anthem “You Make Me Barf” to his wife’s outright ban of his "Book Boxers," Bowne shares tales of parenting two bright daughters, near-fatal road trips with friends, and comical epiphanies in sculpture gardens full of 1,001 breasts. Beneath the surface humor lies a surprisingly tender exploration of aging, attraction, and the fine art of surviving a long-term marriage with Patrick Swayze ‘ghosting’ each other—or needing a safe word like “Gorilla!”
-                                    
-                                    Perfect for readers who enjoy:
-                                    
-                                    Laughing out loud while nodding in recognition
-                                    Heartfelt reflections on family, nostalgia, and growing up (while refusing to grow old)
-                                    Essays that turn bathroom breaks into philosophical journeys
-                                    Warning: This book may cause spit-takes, epiphanies, and uncontrollable urges to revisit your own midlife misadventures—assuming you haven’t postponed them indefinitely.</p>
-        
-                    <a href="https://www.amazon.com/Lamentations-Trophy-Husband-Walter-Bowne-ebook/dp/B0DQXBR78G/ref=sr_1_1?crid=1GGNR29TE98BK&dib=eyJ2IjoiMSJ9.BjzCWoFlq1vIgG7Fm_nfGYQbyDUQAcmFcZaqKumGcDk.s3h-WjRbe4PxnWvJ06FHGwUSYvx7GJwtnNY-INQPSB8&dib_tag=se&keywords=Walter+Bowne+Lamentations&qid=1736532573&s=digital-text&sprefix=walter+bowne+lamentations%2Cdigital-text%2C112&sr=1-1">View on Amazon <i class="ti-angle-double-right"></i></a></a>
-                            </div>
-                        </div><!-- end of blog wrapper -->
-                        <div class="blog-card">
-                            <div class="img-holder">
-                                <img src="assets/imgs/blog2.jpg" alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page">
-                            </div>
-                            <div class="content-holder">
-                                <h6 class="title">Words in Motion: Discovering the Humanity in Joyce’s Masterpiece</h6>
-        
-                                <p class="post-details">
-                                    <a href="#">Medium</a>
-                                </p>
-                                
-                                <p>One Professor’s Love Affair with Ulysses </p>
-        
-                    <a href="https://baos.pub/words-in-motion-discovering-the-humanity-in-joyces-masterpiece-1ab1906a2e16?sk=6fdf0f9a817a41928803df05e68622bf">Read <i class="ti-angle-double-right"></i></a></a>
-                            </div>
-                        </div><!-- end of blog wrapper -->
-        
-                        <!-- blog-card -->
-                        <div class="blog-card">
-                            <div class="img-holder">
-                                <img src="assets/imgs/blog3.jpg" alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page">
-                            </div>
-                            <div class="content-holder">
-                                <h6 class="title">Why Independent Reading is So Essential in School</h6>
-        
-                                <p class="post-details">
-                                    <a href="#">Medium</a>
-                                </p>
-                                
-                                <p>Changes need to happen in order not to become post-literate</p>
-        
-                    <a href="https://medium.com/writing-cooperative/why-independent-reading-is-so-essential-in-school-ffa51391a23e?sk=e11c051f2b9a91b6e19419144860694c">Read <i class="ti-angle-double-right"></i></a></a>
-                            </div>
-                        </div><!-- end of blog wrapper -->
-                        <!-- blog-card -->
-                        <div class="blog-card">
-                            <div class="img-holder">
-                                <img src="assets/imgs/blog4.jpg" alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page">
-                            </div>
-                            <div class="content-holder">
-                                <h6 class="title">The Handwritten Gatsby: A Teacher’s Treasure Trove of Literary Insightl</h6>
-        
-                                <p class="post-details">
-                                    <a href="#">Medium</a>
-                                </p>
-                                
-                                <p>A Manuscript Transforms the Classroom and Writing Experience</p>
-        
-                    <a href="https://medium.com/books-are-our-superpower/the-handwritten-gatsby-a-teachers-treasure-trove-of-literary-insight-bf38f60a7e6a?sk=73f414048d3eeff4235ff8325601bfff">Read <i class="ti-angle-double-right"></i></a></a> </div>
-                        </div><!-- end of blog wrapper -->
-                        <!-- blog-card -->
-                        <div class="blog-card">
-                            <div class="img-holder">
-                                <img src="assets/imgs/blog5.jpg" alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page">
-                            </div>
-                            <div class="content-holder">
-                                <h6 class="title">Vanishing Acts</h6>
-        
-                                <p class="post-details">
-                                    <a href="#">Philadelphia Stories</a>
-                                </p>
-                                
-                                <p>Mourning an America without the morning chat of neighbors</p>
-        
-                    <a href="https://philadelphiastories.org/article/vanishing-acts/">Read <i class="ti-angle-double-right"></i></a></a> </div>
-                        </div><!-- end of blog wrapper -->
-                    </div><!-- end of blog wrapper -->
-                    <!-- blog-card -->
-                    <div class="blog-card">
-                        <div class="img-holder">
-                            <img src="assets/imgs/blog6.jpg" alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page">
-                        </div>
-                        <div class="content-holder">
-                            <h6 class="title">No Child Should Leave School Feeling Worthless</h6>
-    
-                            <p class="post-details">
-                                <a href="#">NPR</a>
-                            </p>
-                            
-                            <p>Mourning an America without the morning chat of neighbors</p>
-    
-                <a href="https://thisibelieve.org/essay/51057/">Read <i class="ti-angle-double-right"></i></a></a> </div>
-                    </div><!-- end of blog wrapper -->
-        
-                    </div>
-                </div>
-            </section>
-
-
-
-    <!-- Portfolio Section -->
-<section class="section bg-custom-gray" id="portfolio">
-    <div class="container">
-        <h1 class="mb-5"><span class="text-danger">My</span> Photo Gallery</h1>
-        <div class="portfolio">
-            <div class="portfolio-container">
-                <div class="col-md-6 col-lg-4">
-                    <div class="portfolio-item">
-                        <img src="assets/imgs/photo-1.png" class="img-fluid" alt="Photo">
-                        <div class="content-holder">
-                            <a class="img-popup" href="assets/imgs/photo-1.png"></a>
-                            
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="portfolio-item">
-                        <img src="assets/imgs/photo-2.png" class="img-fluid" alt="Photo">
-                        <div class="content-holder">
-                            <a class="img-popup" href="assets/imgs/photo-2.png"></a>
-                            
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="portfolio-item">
-                        <img src="assets/imgs/photo-3.png" class="img-fluid" alt="Photo">
-                        <div class="content-holder">
-                            <a class="img-popup" href="assets/imgs/photo-3.png"></a>
-                            
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Add the rest of the items here in the same structure -->
-            </div>
+    <section class="section" id="essays">
+      <div class="wrap">
+        <p class="section-kicker">Selected writing</p>
+        <h2>Essays &amp; Publications</h2>
+        <p class="intro">Literary criticism, reflections on reading and teaching, fiction, and essays drawn from the ordinary details of life.</p>
+        <div class="essay-grid">
+          <article class="essay">
+            <h3>Words in Motion: Discovering the Humanity in Joyce’s Masterpiece</h3>
+            <p>One professor’s love affair with <em>Ulysses</em>.</p>
+            <a href="https://baos.pub/words-in-motion-discovering-the-humanity-in-joyces-masterpiece-1ab1906a2e16?sk=6fdf0f9a817a41928803df05e68622bf" target="_blank" rel="noopener noreferrer">Read essay ↗</a>
+          </article>
+          <article class="essay">
+            <h3>Why Independent Reading is So Essential in School</h3>
+            <p>On reading, literacy, and the danger of becoming post-literate.</p>
+            <a href="https://medium.com/writing-cooperative/why-independent-reading-is-so-essential-in-school-ffa51391a23e?sk=e11c051f2b9a91b6e19419144860694c" target="_blank" rel="noopener noreferrer">Read essay ↗</a>
+          </article>
+          <article class="essay">
+            <h3>The Handwritten Gatsby: A Teacher’s Treasure Trove of Literary Insight</h3>
+            <p>A manuscript transforms the classroom and writing experience.</p>
+            <a href="https://medium.com/books-are-our-superpower/the-handwritten-gatsby-a-teachers-treasure-trove-of-literary-insight-bf38f60a7e6a?sk=73f414048d3eeff4235ff8325601bfff" target="_blank" rel="noopener noreferrer">Read essay ↗</a>
+          </article>
+          <article class="essay">
+            <h3>Vanishing Acts</h3>
+            <p>A story about the loss of the morning conversations that once connected neighbors.</p>
+            <a href="https://philadelphiastories.org/article/vanishing-acts/" target="_blank" rel="noopener noreferrer">Read story ↗</a>
+          </article>
+          <article class="essay">
+            <h3>No Child Should Leave School Feeling Worthless</h3>
+            <p>A reflection on the lasting influence of teachers and the lives of students.</p>
+            <a href="https://thisibelieve.org/essay/51057/" target="_blank" rel="noopener noreferrer">Read essay ↗</a>
+          </article>
         </div>
-    </div>
-</section>
-<!-- End of portfolio section -->
-
-    <div class="section contact" id="contact">
-        <div id="map" class="map"></div>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8">
-                    <div class="contact-form-card">
-                        <h4 class="contact-title">Send a message</h4>
-                        <form action="">
-                            <div class="form-group">
-                                <input  class="form-control" type="text" placeholder="Name *" required>
-                            </div>
-                            <div class="form-group">
-                                <input class="form-control" type="email" placeholder="Email *" required>
-                            </div>
-                            <div class="form-group">
-                                <textarea class="form-control" id=" placeholder="Message *" rows="7" required></textarea>
-                            </div>
-                            <div class="form-group ">
-                                <button type="submit" class="form-control btn btn-primary" >Send Message</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-
+        <div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px 26px">
+          <a class="read-link" href="https://muckrack.com/walter-bowne/bio" target="_blank" rel="noopener noreferrer">Publication archive ↗</a>
+          <a class="read-link" href="https://medium.com/@the4bownes" target="_blank" rel="noopener noreferrer">More on Medium ↗</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="about-layout">
+          <div class="about-copy">
+<p class="section-kicker">A little about the writer</p><h2>About Walter</h2>
+<p>Walter Bowne is a novelist, essayist, poet, and educator whose writing explores memory, identity, transformation, humor, and the extraordinary details of ordinary life.</p>
+<p>He is an adjunct professor of English at Marywood University and Lackawanna College in Scranton, Pennsylvania, where he teaches composition, rhetoric, and public speaking. He spent twenty-five years teaching English in New Jersey public schools, including Advanced Placement Language and Composition and journalism, and advised <em>The Voyager</em> at Eastern Regional High School.</p>
+<p>He holds a bachelor's degree in English and Secondary Education from Rowan University and a master's degree in English and Rhetoric from Arcadia University.</p>
+<p>His published books include <em>No Wake</em> and <em>The Lamentations of a Trophy Husband</em>. His unpublished literary projects encompass historical fantasy, young adult fiction, memoir, poetry, and accessible literary scholarship.</p>
+<p>Beyond the classroom and writing desk, Bowne navigates Lake Wallenpaupack as Captain Walter for Wallenpaupack Cruises in Hawley, Pennsylvania, and explores the region's industrial heritage as an underground coal mine tour guide.</p>
+<p>He lives with his wife, Mary Jane, in the woods of northeastern Pennsylvania, where the changing seasons, lakes, and quiet of the forest inspire his writing.</p>
+</div>
+          <aside class="credentials"><img class="author-portrait" src="assets/Bowne%20Profile%20Pic.jpg" alt="Author Walter Bowne" loading="lazy">
+            <h3>Elsewhere</h3>
+            <p><a href="https://www.linkedin.com/in/walter-t-bowne-7867b510/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+            <p><a href="https://www.youtube.com/@MrWalterthomas" target="_blank" rel="noopener noreferrer">YouTube</a></p>
+            <p><a href="https://open.spotify.com/show/3Ae2zuGNdXhJX6OHgLJ1v1" target="_blank" rel="noopener noreferrer">Down with Bowne podcast</a></p>
+            <p><a href="https://muckrack.com/walter-bowne/bio" target="_blank" rel="noopener noreferrer">Muck Rack · Publications</a></p>
+            <p><a href="https://medium.com/@the4bownes" target="_blank" rel="noopener noreferrer">Medium</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section education-band" id="education">
+      <div class="wrap">
+        <p class="section-kicker">The classroom and the page</p>
+        <h2>Education</h2>
+        <p class="intro">Teaching has always been another form of storytelling: helping students notice, question, interpret, and find the language for what they think. This section gathers writing and reflections from a career in English education, journalism, composition, and rhetoric.</p>
+        <div class="education-links">
+          <a href="https://www.youtube.com/@MrWalterthomas" target="_blank" rel="noopener noreferrer">Teaching videos ↗</a>
+          <a href="https://medium.com/@the4bownes" target="_blank" rel="noopener noreferrer">Educational essays ↗</a>
+        </div>
+        <p style="margin-top:28px;color:var(--muted);font-size:14px"><em>Room 605: Confessions of a Transparent Teacher</em> — an education essay collection in development.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="contact-band" id="contact">
+    <div class="wrap">
+      <p class="section-kicker">Get in touch</p>
+      <h2>Contact</h2>
+      <p>For questions about the books, writing, speaking, or teaching, please get in touch by email.</p>
+      <a href="mailto:wtbowne@maryu.marywood.edu">wtbowne@maryu.marywood.edu</a>
     </div>
+  </section>
 
-
-	<!-- core  -->
-    <script src="assets/vendors/jquery/jquery-3.4.1.js"></script>
-    <script src="assets/vendors/bootstrap/bootstrap.bundle.js"></script>
-
-    <!-- bootstrap 3 affix -->
-    <script src="assets/vendors/bootstrap/bootstrap.affix.js"></script>
-
-    <!-- Isotope  -->
-    <script src="assets/vendors/isotope/isotope.pkgd.js"></script>
-    
-
-    <!-- JohnDoe js -->
-    <script src="assets/js/johndoe.js"></script>
-
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Walter Bowne</span>
+      <span>Writer · Educator · Northeastern Pennsylvania</span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
